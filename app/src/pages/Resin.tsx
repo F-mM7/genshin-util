@@ -155,6 +155,10 @@ export default function Resin() {
 
   const currentResin = liveResin(state.currentResin, state.currentResinAt, now)
 
+  const fullDate = new Date(
+    state.currentResinAt + (200 - state.currentResin) * RESIN_TICK_MS
+  )
+
   const accessDate = parseLocalIso(state.accessAt)
   const datePart = state.accessAt ? state.accessAt.split('T')[0] : ''
   const timePart = state.accessAt ? state.accessAt.split('T')[1] ?? '' : ''
@@ -351,6 +355,7 @@ export default function Resin() {
               value={accessDate ? formatDate(accessDate) : '-'}
               valueClass={isPast ? 'stat-neg' : ''}
             />
+            <Row label="満タン時刻" value={formatDate(fullDate)} />
             <Row
               label="残り(分)"
               value={fmt(remainMin, 1)}
